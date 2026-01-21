@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html style="font-size: 100px">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="telephone=no" name="format-detection" />
+  <meta itemprop="name" content="图书教育" />
+  <meta itemprop="image" content="/img/ygshare.jp" />
+  <meta name="description" itemprop="description" content="图书教育" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>唐小僧</title>
+  <script src="http://res.wx.qq.com/open/js/jweixin-1.4.0.js"></script>
+</head>
+
+<body>
+  <!--[if lt IE 10]>·
+        <p class="browsehappy">
+            你正在使用一个<strong>过时</strong>的浏览器。请<a class="link" href="http://browsehappy.com">升级你的浏览器</a>以查看此页面。
+        </p>
+    <![endif]-->
+  <noscript>
+    <strong>We're sorry but iview-admin doesn't work properly without JavaScript enabled. Please enable it to
+      continue.</strong>
+  </noscript>
+  <div id="app"></div>
+  <!-- built files will be auto injected -->
+</body>
+<script>
+  // window.onload = function () {
+  // var scale = 1 / devicePixelRatio;
+  //  document.querySelector('meta[name="viewport"]').setAttribute('content', 'width=device-width, initial-scale=' + scale + ', maximum-scale=' + scale + ', minimum-scale=' + scale + ', user-scalable=no');
+  // document.documentElement.style.fontSize = document.documentElement.clientWidth / 3.75+ 'px';
+  // console.log( document.documentElement.style.fontSize)
+  // } 
+  // console.log( document.documentElement.clientWidth / 7.5)
+  // 禁止ios橡皮筋效果(弹簧效果)
+  // ********************
+  let ios = navigator.userAgent.indexOf("iPhone") // 判断是否为ios
+  // 获取触摸坐标
+  let _this = this;
+  document.body.addEventListener("touchstart", _this.touchstartFunction, {
+    passive: false
+  });
+  //
+  if (ios != -1) {
+    // ios下运行
+    let el = document.querySelector(".scrollDom"); // 需要滑动的dom元素
+    iosTrouchFn(el);
+  }
+
+  function iosTrouchFn(el) {
+    // el需要滑动的元素
+    el.addEventListener("touchmove", function (e) {
+      e.isSCROLL = true;
+    });
+    document.body.addEventListener("touchmove", _this.touchmoveFunction, {
+      passive: false
+    }); // passive防止阻止默认事件不生效
+    function touchstartFunction(e) {
+      this.startY = e.touches[0].pageY;
+    }
+
+    // 监听手指滑动事件
+    function touchmoveFunction(e) {
+      let el = document.querySelector(".scrollDom"); // 需要滑动的dom元素这个为包裹滑动元素的父元素
+      if (!e.isSCROLL) {
+        e.preventDefault(); // 阻止默认事件(上下滑动)
+        console.log("阻止了");
+      } else {
+        // 需要滑动的区域
+        let moveY = e.touches[0].pageY;
+        let top = el.scrollTop;
+        let ch = el.clientHeight; // 对象最顶端和窗口最顶端之间的距离
+        let scrollH = el.scrollHeight; // 含滚动内容的元素大小
+        if (
+          (top === 0 && moveY > this.startY) ||
+          (top + ch === scrollH && moveY < this.startY)
+        ) {
+          e.preventDefault();
+          console.log("阻止了");
+        } else {
+          console.log("开启了");
+        }
+      }
+    }
+  }
+</script>
+
+</html>

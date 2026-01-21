@@ -1,0 +1,75 @@
+{
+  "name": "txs_h5",
+  "version": "1.0.0",
+  "author": "speed_zombie",
+  "private": false,
+  "scripts": {
+    "dev": "vue-cli-service serve --open --mode dev --port 80",
+    "build:test": "vue-cli-service build --mode beta",
+    "build:prod": "vue-cli-service build --mode prod",
+    "lint": "vue-cli-service lint",
+    "test:unit": "vue-cli-service test:unit",
+    "test:e2e": "vue-cli-service test:e2e"
+  },
+  "dependencies": {
+    "@xkeshi/vue-qrcode": "^1.0.0",
+    "area-data": "^5.0.6",
+    "axios": "^0.18.0",
+    "base64-url": "^2.3.2",
+    "clipboard": "^2.0.4",
+    "countup": "^1.8.2",
+    "echarts": "^4.2.1",
+    "html2canvas": "^1.0.0-rc.5",
+    "iview": "^3.3.2",
+    "js-cookie": "^2.2.0",
+    "koa": "^2.5.2",
+    "koa-static": "^5.0.0",
+    "lib-flexible": "^0.3.2",
+    "mddir": "^1.1.1",
+    "mint-ui": "^2.2.13",
+    "moment": "^2.22.2",
+    "postcss": "^7.0.18",
+    "qrcode": "^1.3.2",
+    "qrcodejs2": "0.0.2",
+    "vue": "^2.5.10",
+    "vue-quill-editor": "^3.0.6",
+    "vue-router": "^3.0.1",
+    "vuex": "^3.0.1",
+    "xlsx": "^0.13.4"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^3.0.0",
+    "@vue/cli-plugin-eslint": "^3.0.0",
+    "@vue/cli-plugin-unit-mocha": "^3.0.0",
+    "@vue/cli-service": "^3.0.0",
+    "@vue/eslint-config-standard": "^3.0.0",
+    "@vue/test-utils": "^1.0.0-beta.24",
+    "chai": "^4.1.2",
+    "eslint-plugin-cypress": "^2.0.1",
+    "less": "^2.7.3",
+    "less-loader": "^4.0.5",
+    "lint-staged": "^6.0.0",
+    "mockjs": "^1.0.1-beta3",
+    "node-sass": "^4.12.0",
+    "postcss-loader": "^3.0.0",
+    "postcss-px2rem": "^0.3.0",
+    "sass-loader": "^7.3.1",
+    "vue-template-compiler": "^2.5.13",
+    "webpack-cli": "^3.1.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 7 versions",
+    "not ie <= 8"
+  ],
+  "lint-staged": {
+    "src/**/*.js": [
+      "vue-cli-service lint",
+      "git add"
+    ],
+    "src/**/*.vue": [
+      "vue-cli-service lint",
+      "git add"
+    ]
+  }
+}

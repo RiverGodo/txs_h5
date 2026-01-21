@@ -1,0 +1,83 @@
+.flexs{
+  display:flex;
+  justify-content: center;
+  flex-direction: space-between;
+  flex-warp:nowrap;
+  .flexs_child{
+    flex:1 1 auto;
+    text-align: center
+  }
+}
+
+.headers {
+  background: white;
+  font-family: PingFangSC-Regular;
+  font-size: 16px;
+  height:49px;
+  color: #212121;
+  .logo {
+    width: 56px;
+    height: 20px;
+  }
+}
+// 课程详情css
+.curriculum_list {
+  padding: 0 15px;
+  height: 90px;
+  margin-top: 20px;
+  display: flex;
+  .imgs {
+    width: 120px;
+    height: 90px;
+    border-radius: 4px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .detail {
+    margin-left: 10px;
+    width: 215px;
+    color: #8b8282;
+    .cur_name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-family: PingFangSC-Medium;
+      font-size: 18px;
+      color: #212121;
+    }
+    .small_info {
+      font-family: PingFangSC-Regular;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13px;
+    }
+    .cur_addr {
+      margin-top: 15px;
+    }
+    .cur_date {
+      margin-top: 10px;
+    }
+    img {
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+    }
+    .cur_price {
+      margin-top: 5px;
+      font-size: 15px;
+      color: #f52002;
+      letter-spacing: 0;
+      text-align: right;
+      line-height: 15px;
+      float: right;
+    }
+  }
+}
+
+
+
+
